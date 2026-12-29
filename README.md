@@ -1,16 +1,24 @@
-# Blender Cinematic Toolkit 0.1.0
-Product lighting for Blender • 產品布光工具 • GPL-3.0-only
+# BCT • Product Lighting Studio 0.3.0
+GPL-3.0-only · Blender legacy add-on · Cycles
 
-## Quick start
-Extract the archive. In Preferences > Add-ons > Install from Disk choose cinematic_toolkit.py and enable it. Select one or more mesh objects in Object Mode. In the 3D viewport press N > Cinematic > Build / Update Studio. Use Rendered shading with scene lights. Adjust Power and run again.
+![Cycles comparison](BCT-Preview.png)
 
-One rig per scene. The softbox, strip and rim scale with the selected world bounds. Front is world −Y. Updates reset rig placement, size and energy. Exclude floors and backdrops. Existing lights remain active. No camera, material or render settings are changed.
+## 安裝與操作
+1. 備份場景。如有舊燈組，先用舊版 Remove 或隱藏其集合（視窗與渲染）。停用並移除舊版外掛，重新啟動 Blender。
+2. 偏好設定 → 附加元件 → Install from Disk，直接選 BCT-v0.3.0.zip 並啟用。不要用原始碼包安裝。
+3. 用示範檔直接按 F12 或切到渲染預覽。自己的場景先選 Cycles，在物件模式只選產品網格，按 N → Cinematic → 建立 / 重新定位。預設從世界 −Y 看向原點。
+4. 選 Metallic V2。反射設計 → 邊緣柔化控制兩軸漸層範圍，右側亮度控制橫向衰減。柔光箱的反射寬、長共同控制四片鏡面反射，與實際照明尺寸分開。板寬、板長則控制額外的漸層板和黑旗。黑旗會刻意產生深色反射。
+5. 各燈位移以產品最長邊為 1，沿燈組局部軸移動。自轉繞燈面法線。色溫為近似值。背景按包圍盒最低點建立，會隨環繞角度轉動。
+6. 切換風格會重設參數，包含背景。先展開個人預設，輸入名稱後儲存。同名覆寫，點名稱載入。預設只保留於當前場景，請儲存 .blend。
+7. 移動產品、相機或切換引擎後重新定位。相機方向不逐幀追蹤。每個獨立場景一組，避免連結副本。請勿直接修改生成物件或材質。移除前先備份。已有燈光及世界設定會影響結果。極端位移或尺寸可能造成板子穿模。
 
-## 操作方式
-解壓縮後，在偏好設定的附加元件選單選 Install from Disk，指定 cinematic_toolkit.py 並啟用。物件模式下只選產品網格，排除地板和背景。游標移至 3D 視窗，按 N → Cinematic → 建立或更新燈組。使用渲染預覽並開啟場景燈光。調整亮度後再按一次按鈕。
+## English
+Remove old rigs and uninstall earlier versions first. Restart Blender. Install BCT-v0.3.0.zip from disk and enable it. For a source build, zip the blender_cinematic_toolkit folder including the enclosing directory. Use Cycles. Select only the product meshes in Object Mode. Open N → Cinematic → EN → Build / Refit. Front is −Y. Choose a look before fine tuning. Look changes reset controls including the backdrop. Save named presets in the current scene and save the blend file. Matching names overwrite.
 
-每個場景共用一組柔光箱、條形燈及輪廓燈，依選取範圍縮放。正面朝世界 −Y。更新會重設燈組的位置、方向、尺寸和功率。原有燈光仍生效，相機、材質和渲染設定維持原樣。
+Four area lights control illumination. In Cycles, Softboxes substitute feathered glossy cards for direct glossy highlights. Reflection width and length adjust these cards together. The additional gradient and flag share separate width and length controls. Local offsets use the longest bounding dimension as one unit. Kelvin conversion is approximate. Refit after subject, camera or engine changes. Camera alignment is sampled on update only. Avoid linked scenes, direct edits to generated data and extreme card offsets.
 
-## Test / 測試
-Blender 4.3.2 background smoke test / 背景模式基本測試
-`blender -b --factory-startup --python-exit-code 1 -P test_studio.py`
+## Tests
+Blender 4.3.2 in background mode. Run from the project root in a disposable process. Preview scripts write to /tmp on Linux.
+
+- `blender -b --factory-startup --python-exit-code 1 -P smoke.py`
+- `blender -b --factory-startup --python-exit-code 1 -P product_test.py`
